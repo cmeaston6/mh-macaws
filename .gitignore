@@ -1,0 +1,16 @@
+# Windows Files
+desktop.ini
+Thumbs.db
+
+# Mac Files
+.DS_Store
+.AppleDouble
+.LSOVerride
+
+# MATLAB Autosaves
+*.asv
+*.autosave
+*.bak
+
+# Temp Files
+*~
