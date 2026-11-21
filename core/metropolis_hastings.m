@@ -87,6 +87,7 @@ samples = zeros(length(x0),n);
 lastSample = x0;
 lastF = f(x0);
 
+
 % Iterate from 1-burn to n, to avoid leaving burnin values in samples
 for i = 1-options.Burnin:n
     % Generate candidate and target density
