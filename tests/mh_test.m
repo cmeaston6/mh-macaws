@@ -1,5 +1,5 @@
 % TEST SUITE CREATED BY GENERATIVE AI
-% (Plan to rebuild, initial version is simply to test the mh algorithm)
+% (Plan to rebuild, this version is simply to test the mh algorithm)
 
 function mh_test()
 % MH_TEST  Short test suite for metropolis_hastings.m
@@ -30,6 +30,7 @@ run('2D shifted Gaussian: mean/std', @() t_normal2d());
 run('3D Gaussian: dimensions and mean', @() t_normal3d());
 run('Default proposal (no options) runs', @() t_default());
 run('Custom sampler + PDF (Gamma(3,1) target)', @() t_gamma());
+
 run('Burnin accepted and size sensible', @() t_burnin());
 run('Reproducible with same rng seed', @() t_repro());
 
@@ -162,13 +163,6 @@ end
     function t_normal1d()
         n = 30000; burn = 2000;
         S = mh(normF, 0, n, 'Burnin', burn);
-        if verbose
-            fprintf('    size(S)     = [%s]\n', num2str(size(S)));
-            fprintf('    mean / std  = %.3f / %.3f (expected 0 / 1)\n', mean(S(:)), std(S(:)));
-            fprintf('    min / max   = %.3f / %.3f\n', min(S(:)), max(S(:)));
-            fprintf('    accept rate = %.3f\n', mean(diff(S(:)) ~= 0));
-            fprintf('    first 5     = %s\n', num2str(S(1:5)));
-        end
         checkRows(S, n, burn, 1);
         assert(abs(mean(S)) < 0.15, 'mean = %.3f', mean(S));
         assert(abs(std(S) - 1) < 0.15, 'std = %.3f', std(S));
@@ -204,7 +198,7 @@ end
         % Target x^2 e^-x on x>0 (mean 3); independent lognormal proposal
         g = wrap(@(x) (x>0) * (x^2 * exp(-x)));
         samp = @(x) exp(1 + randn());
-        pdf  = @(x,y) 1./(y*sqrt(2*pi)) .* exp(-(log(y)-1).^2/2);
+        pdf  = @(x,y) 1./(x*sqrt(2*pi)) .* exp(-(log(x)-1).^2/2);
         n = 30000; burn = 2000;
         S = mh(g, 1, n, 'ProposalSampler', samp, 'ProposalPDF', pdf, 'Burnin', burn);
         checkRows(S, n, burn, 1);
