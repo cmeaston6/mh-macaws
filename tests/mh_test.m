@@ -135,7 +135,7 @@ end
     function runWarn(name, fcn)
         % Passes only if a warning is issued and no error is thrown
         lastwarn('');
-        ws = warning('off', 'backtrace'); %#ok<NASGU>
+        ws = warning('off', 'all'); %#ok<NASGU>
         try
             fcn();
             [msg, ~] = lastwarn;
@@ -143,6 +143,7 @@ end
         catch e
             record(name, false, ['error instead of warning: ' e.message]);
         end
+        warning(ws);
     end
 
     function record(name, ok, msg)
