@@ -61,8 +61,8 @@ runErr('ProposalPDF takes one argument only', ...
     @() mh(normF, x2, 100, 'ProposalSampler', okSamp, 'ProposalPDF', @(x) 1));
 runErr('x0 empty', ...
     @() mh(normF, [], 100));
-runErr('x0 non-numeric', ...
-    @() mh(normF, 'abc', 100));
+runErr('x0 string', ...
+    @() mh(normF, "abc", 100));
 runErr('x0 contains NaN', ...
     @() mh(normF, [NaN; 0], 100));
 runErr('f not a function handle', ...
@@ -75,6 +75,8 @@ runWarn('ProposalPDF without ProposalSampler', ...
     @() mh(normF, x2, 100, 'ProposalPDF', okPdf));
 runWarn('ProposalSampler without ProposalPDF', ...
     @() mh(normF, x2, 100, 'ProposalSampler', okSamp));
+runWarn('Zero density at x0', ...
+    @() mh(wrap(@(x) 0*sum(x)), x2, 100));
 
 %% ===== 4. Bad parameters =====
 runErr('Negative n',            @() mh(normF, x2, -5));
@@ -91,8 +93,8 @@ runErr('Non-integer Burnin',    @() mh(normF, x2, 100, 'Burnin', 2.5));
 runErr('NaN Burnin',            @() mh(normF, x2, 100, 'Burnin', NaN));
 runErr('Vector Burnin',         @() mh(normF, x2, 100, 'Burnin', [1 2]));
 runErr('Unknown option name',   @() mh(normF, x2, 100, 'NotAnOption', 1));
-runErr('Zero density at x0',    @() mh(wrap(@(x) 0*sum(x)), x2, 100));
-runErr('Too few inputs',        @() metropolis_hastings(normF, x2));
+runErr('Too few inputs (missing x0)',        @() metropolis_hastings(normF));
+runErr('No inputs', @() metropolis_hastings());
 
 %% ===== Summary =====
 nFail = sum(~[results.ok]);
