@@ -23,7 +23,7 @@ dir = fileparts(mfilename('fullpath'));
 cd(dir); cd('..');
 addpath('./core')
 
-% Set seed for reproducable figure
+% Set seed for reproducible figure
 rng(1);
 
 samples = metropolis_hastings(f,x0,n);
