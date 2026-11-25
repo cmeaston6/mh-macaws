@@ -10,7 +10,8 @@ x0 = 0;
 n = 10000;
 
 opts = {   'Domain', [0,1],...
-           'Anchor', 'start'   };
+           'Anchor', 'start',...
+           'Integrate', 1   };
 
 
 % ------
@@ -27,5 +28,7 @@ rng(1);
 
 samples = metropolis_hastings(f,x0,n);
 
-cla;
+figure;
 plot_posterior(f,samples,10,opts{:});
+figure;
+plot_trace(samples,0.25);
