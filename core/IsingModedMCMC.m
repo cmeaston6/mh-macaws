@@ -1,3 +1,4 @@
+%calculates the energy of a spin given J.
 function hamiltonian = energy(spins, J)
     n = length(spins);
     hamiltonian = 0;
@@ -7,14 +8,15 @@ function hamiltonian = energy(spins, J)
     hamiltonian = -J*hamiltonian;
 end
 
+%Metropolis-Hastings MCMC for a 1D Ising model
 function sampleConfigs = mh1DIsing(temperature, samples, latticePoints, burnin, J)
+
 %determine beta
 boltzmannConstant = 1.380649e-23;
 beta = 1/(temperature*boltzmannConstant);
 
-%initiate sample configurations matrix & burnin check
+%initiate sample configurations matrix 
 sampleConfigs = zeros(samples-burnin, latticePoints);
-burninCheck = 0;
 
 %generate a random starting spin configuration
 A = [-1 1];
@@ -45,9 +47,13 @@ for i = 1:samples
     if i > burnin
         sampleConfigs(i-burnin,:) = spins;
     end
-    burninCheck = burninCheck + 1;
-end
 end
 
-samples = mh1DIsing(5, 100, 10, 0, 0);
+end
+
+%i think by default J = 1 (so may be able to remove variable), but unsure
+samples = mh1DIsing(50, 100, 10, 0, 1);
 disp(samples)
+
+%i'm not certain that we require beta for the task, would someone be able
+%to look over this and check. 
