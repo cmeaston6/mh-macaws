@@ -16,7 +16,7 @@ boltzmannConstant = 1.380649e-23;
 beta = 1/(temperature*boltzmannConstant);
 
 %initiate sample configurations matrix 
-sampleConfigs = zeros(samples-burnin, latticePoints);
+sampleConfigs = zeros(samples, latticePoints);
 
 %generate a random starting spin configuration
 A = [-1 1];
@@ -25,7 +25,7 @@ for i = 1:latticePoints
     spins(i) = randsample(A,1);
 end
 
-for i = 1:samples
+for i = 1:samples + burnin
     %flip one index to create a proposal new spin.
     flipIndex = randi(latticePoints);
     proposedSpins = spins;
