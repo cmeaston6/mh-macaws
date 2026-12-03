@@ -34,5 +34,4 @@ rng(1);
 samples = metropolis_hastings(f,x0,n,ProposalPDF=@(~,~) 1,ProposalSampler=sampler);
 
 figure;
-hold on;
 plot_posterior(f,samples,k,Integrate=true);

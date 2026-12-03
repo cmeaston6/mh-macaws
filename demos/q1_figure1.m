@@ -36,7 +36,6 @@ set1 = metropolis_hastings(f,x0_1,n,Burnin=b, ProposalSampler=sampler);
 set2 = metropolis_hastings(f,x0_2,n,Burnin=b, ProposalSampler=sampler);
 
 figure;
-hold on;
 tiledlayout(1,2);
 nexttile;
 plot_trace(set1,0.1);
