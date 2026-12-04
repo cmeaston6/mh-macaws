@@ -21,7 +21,10 @@ function plot_posterior(f, samples, bins, options)
     end
     
     hold on;
-    h = histogram(samples, bins, 'Normalization', 'pdf');
+    h = histogram(samples, bins,...
+        'Normalization', 'pdf',...
+        'FaceColor','#1E88E5',...
+        'EdgeColor','k' );
     
     if options.Integrate
         scaleFactor = 1/integral(f,options.Domain(1),options.Domain(2));
@@ -49,7 +52,9 @@ function plot_posterior(f, samples, bins, options)
     end
     
     
-    fplot(@(x) f(x)*scaleFactor, options.Domain);
+    fplot(@(x) f(x)*scaleFactor, options.Domain,...
+        'Color', '#D81B60',...
+        'LineWidth', 2);
 
     xlabel("Sample Bins");
     ylabel("Probability Density");

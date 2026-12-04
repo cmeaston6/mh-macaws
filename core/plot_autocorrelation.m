@@ -22,7 +22,9 @@ function plot_autocorrelation(samples, options)
     end
 
     hold on;
-    plot(0:options.Max, correlations);
+    plot(0:options.Max, correlations,...
+        'Color', '#1E88E5',...
+        'LineWidth', 2 );
     yline(0);
 
     xlabel("Lag (k)");
