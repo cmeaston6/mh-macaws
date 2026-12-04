@@ -1,8 +1,7 @@
-function figure_exporter(fileName, fig, ratio)
+function figure_exporter(fileName, fig, ratio, figureSpace)
 
 pageWidth = 8.27;
 margin = 1;
-figureSpace = 0.8;
 
 width = figureSpace * (pageWidth - 2*margin);
 height = width / ratio;
