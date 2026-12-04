@@ -24,6 +24,10 @@ function plot_autocorrelation(samples, options)
     hold on;
     plot(0:options.Max, correlations);
     yline(0);
+
+    xlabel("Lag (k)");
+    ylabel("Autocorrelation");
+    hold off;
 end
 
 

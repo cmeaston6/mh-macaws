@@ -51,6 +51,9 @@ function plot_posterior(f, samples, bins, options)
     
     fplot(@(x) f(x)*scaleFactor, options.Domain);
 
+    xlabel("Sample Bins");
+    ylabel("Probability Density");
+    hold off;
 end
 
 function mustBeValidAnchor(anchor)
