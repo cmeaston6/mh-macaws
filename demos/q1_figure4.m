@@ -32,4 +32,8 @@ rng(1);
 
 % Plot our samples
 samples = metropolis_hastings(f,x0,n,ProposalPDF=@(~,~) 1,ProposalSampler=sampler);
+
+fig = figure;
 plot_autocorrelation(samples, Max=k);
+
+figure_exporter('q1_autocorrelation',fig,1.5,0.5);

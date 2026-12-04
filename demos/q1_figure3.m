@@ -14,7 +14,7 @@ f = @(x) domain(x) .* unconstrainedF(x);
 % ------
 x0 = 0;
 n = 1000000;
-k = 100;
+k = 40;
 sampler = @(cond) cond + 0.2*randn();
 
 
@@ -33,5 +33,9 @@ rng(1);
 % Plot our samples
 samples = metropolis_hastings(f,x0,n,ProposalPDF=@(~,~) 1,ProposalSampler=sampler);
 
-figure;
+fig = figure;
 plot_posterior(f,samples,k,Integrate=true);
+
+legend('Relative Freq. Hist.', 'Scaled Target Density Function')
+
+figure_exporter("q1_histogram",fig,1,0.5)

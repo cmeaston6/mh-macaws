@@ -37,11 +37,15 @@ set1 = metropolis_hastings(f,x0,n,Burnin=b,ProposalSampler=sampler1);
 set2 = metropolis_hastings(f,x0,n,Burnin=b,ProposalSampler=sampler2);
 set3 = metropolis_hastings(f,x0,n,Burnin=b,ProposalSampler=sampler3);
 
-figure;
+fig = figure;
 tiledlayout(1,3);
 nexttile;
 plot_trace(set1,0.5);
-nexttile;
+ax = nexttile;
 plot_trace(set2,0.5);
 nexttile;
 plot_trace(set3,0.5);
+
+legend(ax, {'Samples','Mean','Median'});
+
+figure_exporter("q1_trace_2",fig,3,1);
