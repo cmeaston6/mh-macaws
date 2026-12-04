@@ -35,9 +35,13 @@ rng(1);
 set1 = metropolis_hastings(f,x0_1,n,Burnin=b, ProposalSampler=sampler);
 set2 = metropolis_hastings(f,x0_2,n,Burnin=b, ProposalSampler=sampler);
 
-figure;
+fig = figure;
 tiledlayout(1,2);
 nexttile;
 plot_trace(set1,0.1);
-nexttile;
+ax = nexttile;
 plot_trace(set2,0.1);
+
+legend(ax, {'Samples','Mean','Quartiles (10\%)'});
+
+figure_exporter("q1_trace_1",fig,2);
