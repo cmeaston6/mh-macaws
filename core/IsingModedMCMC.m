@@ -1,3 +1,49 @@
+clear;
+clc;
+
+%parameters for mh1DIsing
+%large range of values for temperature.
+temperatures=0.5:0.25:5;
+samples=1000000;
+latticePoints=50;
+burnin=100000;
+J=1;
+
+meanMagnetisation=zeros(1,length(temperatures));
+
+for i=1:length(temperatures)
+    temperature=temperatures(i);
+
+    %generate sample configs with parameters 
+    sampleConfigs=mh1DIsing(temperature,samples,latticePoints,burnin,J);
+    
+    %calculate magnetisation for each configuration. 
+    magnetisation=mean(sampleConfigs,2);
+    
+    %calculate mean absolute magnetisation
+    meanMagnetisation(i) = mean(abs(magnetisation));
+
+    %plot histogram for magnetisation
+    figure;
+    histogram(magnetisation,-1-1/latticePoints:2/latticePoints:1+1/latticePoints,'Normalization','probability');
+    xlim([-1-1/latticePoints 1+1/latticePoints]);
+    xlabel('Magnetisation');
+    ylabel('Probablity');
+    title(['Magnetisation when T=',num2str(temperature)]);
+end
+
+%plot mean absolute magnetisation against temperature
+figure;
+plot(temperatures,meanMagnetisation,'o-');
+xlabel('Temperature');
+ylabel('Mean absolute magnetisation');
+title('Mean absolute magnetisation against temperature');
+xlim([0 max(temperatures)]);
+ylim([0 1]);
+grid on;
+
+
+
 %calculates the energy of a spin given J.
 function hamiltonian = energy(spins, J)
     n = length(spins);
@@ -12,8 +58,9 @@ end
 function sampleConfigs = mh1DIsing(temperature, samples, latticePoints, burnin, J)
 
 %determine beta
-boltzmannConstant = 1.380649e-23;
-beta = 1/(temperature*boltzmannConstant);
+%boltzmannConstant = 1.380649e-23;
+%beta = 1/(temperature*boltzmannConstant);
+beta=1/temperature;
 
 %initiate sample configurations matrix 
 sampleConfigs = zeros(samples, latticePoints);
@@ -52,8 +99,9 @@ end
 end
 
 %i think by default J = 1 (so may be able to remove variable), but unsure
-samples = mh1DIsing(50, 100, 10, 0, 1);
-disp(samples)
+
 
 %i'm not certain that we require beta for the task, would someone be able
 %to look over this and check. 
+
+%i think we can use 1/temp for beta and we dont need the constant based on whats on the sheet.
