@@ -15,8 +15,8 @@ f = @(x) domain(x) .* unconstrainedF(x);
 x0_1 = 0.35;
 x0_2 = 0.65;
 b = 0;
-n = 5000;
-sampler = @(cond) cond + 0.2*randn();
+n = 1000;
+sampler = @(cond) cond + 0.5*randn();
 
 
 % ------

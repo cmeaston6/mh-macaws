@@ -16,7 +16,7 @@ x0 = 0;
 n = 1000;
 b = 5000;
 sampler1 = @(cond) cond + 0.05*randn();
-sampler2 = @(cond) cond + 0.2*randn();
+sampler2 = @(cond) cond + 0.5*randn();
 sampler3 = @(cond) cond + randn();
 
 
