@@ -54,12 +54,11 @@ function hamiltonian = energy(spins, J)
     hamiltonian = -J*hamiltonian;
 end
 
-%Metropolis-Hastings MCMC for a 1D Ising model
+%Metropolis-Hastings MCMC for a 1D Ising model, by default (and for the
+%purposes of our question, J=1)
 function sampleConfigs = mh1DIsing(temperature, samples, latticePoints, burnin, J)
 
 %determine beta
-%boltzmannConstant = 1.380649e-23;
-%beta = 1/(temperature*boltzmannConstant);
 beta=1/temperature;
 
 %initiate sample configurations matrix 
@@ -97,11 +96,3 @@ for i = 1:samples + burnin
 end
 
 end
-
-%i think by default J = 1 (so may be able to remove variable), but unsure
-
-
-%i'm not certain that we require beta for the task, would someone be able
-%to look over this and check. 
-
-%i think we can use 1/temp for beta and we dont need the constant based on whats on the sheet.
