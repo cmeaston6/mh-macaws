@@ -1,3 +1,5 @@
+%Question 3 , adapted from Q2 MH 1D Ising Model Simulation
+
 %Parameters
 temperatures=0.5:0.25:5;
 samples=1000000;
@@ -20,7 +22,7 @@ for i=1:length(temperatures)
     meanMagnetisation(i) = mean(abs(magnetisation));
 end
 
-%calculates energy given spins sample and constant a 
+%Calculates energy using constant a to account for interactions between all pairs of spins  
 
 function E = energy(spins,a)
 N = length(spins);
@@ -37,12 +39,10 @@ end
 %Metropolis-Hastings MCMC for a 1D Ising model
 function sampleConfigs = mh1DIsingnewE(temperature, samples, latticePoints, burnin, a)
 
-%determine beta
-%boltzmannConstant = 1.380649e-23;
-%beta = 1/(temperature*boltzmannConstant);
+
 beta=1/temperature;
 
-%initiate sample configurations matrix 
+
 sampleConfigs = zeros(samples, latticePoints);
 
 %generate a random starting spin configuration
