@@ -53,7 +53,7 @@ for i = 1:latticePoints
 end
 
 for i = 1:samples + burnin
-    %flip one index to create a proposal new spin.
+    %flip one index to create a proposed new spin.
     flipIndex = randi(latticePoints);
     proposedSpins = spins;
     proposedSpins(flipIndex) = proposedSpins(flipIndex)*-1;
