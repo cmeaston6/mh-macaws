@@ -77,3 +77,30 @@ for i = 1:samples + burnin
 end
 
 end
+%plotting
+systemSizes = unique(data(:, 1));
+fig = figure('Color', 'w');
+hold on;
+for k = 1:length(systemSizes)
+    N = systemSizes(k);
+    rowsAtN = data(data(:, 1) == N, :);
+
+    temperatures = unique(rowsAtN(:, 2));
+    meanAbsMu = zeros(size(temperatures));
+
+    for j = 1:length(temperatures)
+        T = temperatures(j);
+        runMeans = rowsAtN(rowsAtN(:, 2) == T, 3);
+        meanAbsMu(j) = mean(runMeans);
+    end
+
+    plot(temperatures, meanAbsMu, 'o-', 'LineWidth', 2, 'MarkerSize', 6, 'DisplayName', sprintf('N = %d', N));
+end
+hold off;
+xlabel('Temperature, T');
+ylabel('Mean absolute magnetisation, $\langle|\mu|\rangle$', 'Interpreter', 'latex');
+title('Long-range Ising model');
+legend('Location', 'best');
+ylim([0, 1]);
+grid on;
+set(gca, 'FontSize', 14);
