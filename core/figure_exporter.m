@@ -21,8 +21,8 @@ for lgd = findall(fig, "Type", "legend")'
     end
 end
 
-set(findall(gcf, '-property', 'Interpreter'), 'Interpreter', 'latex')
-set(findall(gcf, '-property', 'TickLabelInterpreter'), 'TickLabelInterpreter', 'latex')
+set(findall(fig, '-property', 'Interpreter'), 'Interpreter', 'latex')
+set(findall(fig, '-property', 'TickLabelInterpreter'), 'TickLabelInterpreter', 'latex')
 
 
 
