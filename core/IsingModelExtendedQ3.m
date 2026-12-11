@@ -35,10 +35,17 @@ end
 E = -E;
 end
 
+function diff = calculateEnergyChange(spins, a, k)
+    % The energy difference is 0 when spins(i) and spins(j) aren't flipped
+    N = length(spins);
+    nonZeroIndexes = [1:k-1, k+1:N]; % Prevent division by 0
+    diffVector = 2*spins(k) * (spins(nonZeroIndexes)./abs(nonZeroIndexes-k).^a);
+    diff = sum(diffVector);
+end
+
 
 %Metropolis-Hastings MCMC for a 1D Ising model
 function sampleConfigs = mh1DIsingnewE(temperature, samples, latticePoints, burnin, a)
-
 
 beta=1/temperature;
 
@@ -46,20 +53,18 @@ beta=1/temperature;
 sampleConfigs = zeros(samples, latticePoints);
 
 %generate a random starting spin configuration
-A = [-1 1];
 spins = zeros(1,latticePoints);
 for i = 1:latticePoints
-    spins(i) = randsample(A,1);
+    spins(i) = 2 * randi([0,1]) - 1;
 end
 
 for i = 1:samples + burnin
     %flip one index to create a proposed new spin.
     flipIndex = randi(latticePoints);
-    proposedSpins = spins;
-    proposedSpins(flipIndex) = proposedSpins(flipIndex)*-1;
 
     %calculate the difference in energy
-    energyChange = energy(proposedSpins,a) - energy(spins,a);
+    %energyChange = energy(proposedSpins,a) - energy(spins,a);
+    energyChange = calculateEnergyChange(spins, a, flipIndex);
 
     %since in our proposal distribution g(x_{t+1}|x_{t}) = g(x_{t}|x_{t+1})
     %our acceptance probability is just min(1, f(x_{t+1})/f(x_{t})
@@ -67,7 +72,7 @@ for i = 1:samples + burnin
 
     %accept proposal with probability acceptenceProb
     if rand < acceptenceProb
-        spins = proposedSpins;
+        spins(flipIndex) = -spins(flipIndex);
     end
 
     %add spins to our samples
