@@ -3,9 +3,16 @@
 %Parameters
 temperatures=0.5:0.25:5;
 samples=1000000;
-latticePoints=50;
 burnin=100000;
-a = 1.5;
+data = [];
+dataA = [];
+MatrixAN = [25 1.5;
+    50 1.5;
+    50 2;
+    50 3];
+for k=1:4
+    latticePoints = MatrixAN(k,1);
+    a = MatrixAN(k,2);
 
 meanMagnetisation=zeros(1,length(temperatures));
 
@@ -20,6 +27,14 @@ for i=1:length(temperatures)
     
     %calculate mean absolute magnetisation
     meanMagnetisation(i) = mean(abs(magnetisation));
+    if a == 1.5
+        data(end+1,:) = [latticePoints, temperature, meanMagnetisation(i)];
+    end
+
+    if latticePoints == 50
+        dataA(end+1,:) = [a, temperature, meanMagnetisation(i)];
+    end
+end
 end
 
 %Calculates energy using constant a to account for interactions between all pairs of spins  
