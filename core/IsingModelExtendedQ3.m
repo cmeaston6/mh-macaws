@@ -130,7 +130,7 @@ for k = 1:length(systemSizes)
         meanAbsMu(j) = mean(runMeans);
     end
 
-    plot(temperatures, meanAbsMu, 'o-', 'LineWidth', 2, 'MarkerSize', 6, 'DisplayName', sprintf('N = %d', N));
+    plot(temperatures, meanAbsMu, 'o-', 'LineWidth', 2, 'MarkerSize', 3, 'DisplayName', sprintf('N = %d', N));
 end
 hold off;
 xlabel('Temperature, T');
@@ -140,7 +140,8 @@ legend('Location', 'best');
 ylim([0, 1]);
 grid on;
 set(gca, 'FontSize', 14);
-
+xlim([0.5,5]);
+ylim([0,1]);
 figure_exporter("q3_magnetisation_a", fig, 1, 0.5)
 
 %plotting for different a
@@ -159,7 +160,7 @@ for k = 1:length(aValues)
         runMeans = rowsAtA(rowsAtA(:, 2) == currentT, 3);
         meanAbsMu(j) = mean(runMeans);
     end
-    plot(temperaturesForA, meanAbsMu, 'o-', 'LineWidth', 2, 'MarkerSize', 6, 'DisplayName', sprintf('a = %g', currentA));
+    plot(temperaturesForA, meanAbsMu, 'o-', 'LineWidth', 2, 'MarkerSize', 3, 'DisplayName', sprintf('a = %g', currentA));
 end
 
 hold off;
@@ -170,4 +171,6 @@ legend('Location', 'best');
 ylim([0, 1]);
 grid on;
 set(gca, 'FontSize', 14);
+xlim([0.5,5]);
+ylim([0,1]);
 figure_exporter("q3_magnetisation_b", fig, 1, 0.5)
