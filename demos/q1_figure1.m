@@ -42,6 +42,6 @@ plot_trace(set1,0.1);
 ax = nexttile;
 plot_trace(set2,0.1);
 
-legend(ax, {'Samples','Mean','Quartiles (10\%)'});
+legend(ax, {'Samples','Mean','Percentiles (10\%)'});
 
 figure_exporter("q1_trace_1",fig,2,0.8);

@@ -1,11 +1,11 @@
-function plot_trace(samples, quartile)
+function plot_trace(samples, percentile)
 
 arguments
     % The posterior samples
     samples (:,1) double
 
     % The quartile percentage
-    quartile (1,1) double = 0.25
+    percentile (1,1) double = 0.25
 end
 
 hold on;
@@ -23,8 +23,8 @@ for i = 1:sz
     meanOverTime(i) = runningSum ./ i;
 
     avl.Add(samples(i));
-    upperQOverTime(i) = avl.Quartile(1 - quartile);
-    lowerQOverTime(i) = avl.Quartile(quartile);
+    upperQOverTime(i) = avl.Percentile(1 - percentile);
+    lowerQOverTime(i) = avl.Percentile(percentile);
 end
 
 x = 1:sz;

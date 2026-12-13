@@ -56,7 +56,7 @@ classdef AVL < handle
             end
         end
 
-        function val = Quartile(obj, q)
+        function val = Percentile(obj, q)
             arguments
                 obj AVL
                 q (1,1) double {mustBeBetween(q,0,1)} = 0.5
